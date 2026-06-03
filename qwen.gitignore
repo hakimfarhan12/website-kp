@@ -1,0 +1,31 @@
+# Composer
+/vendor/
+composer.phar
+
+# Konfigurasi sensitif
+config.php
+.env
+.env.local
+
+# Database
+database.sql
+*.sql
+
+# Uploads
+/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+log_activity.php
+
+# Schema files
+inspect_schema*.txt

@@ -1,0 +1,504 @@
+/* ============================================
+   SIDEBAR STYLES - PROFESSIONAL LAYOUT
+   ============================================ */
+
+/* === SIDEBAR BASE === */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background: #0056b3;
+    color: white;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar Header */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #004494;
+}
+
+.sidebar-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Toggle Button */
+.sidebar-toggle-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.sidebar-toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Navigation Menu */
+.sidebar-nav {
+    flex: 1;
+    padding: 10px 0;
+    overflow-y: auto;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left-color: rgba(255, 255, 255, 0.3);
+}
+
+.sidebar-nav a.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-left: 3px solid #ffffff;
+    font-weight: 500;
+}
+
+.sidebar-nav a i {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Sidebar Footer (Logout) */
+.sidebar-footer {
+    padding: 15px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    color: #ffc107;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #ffca2c;
+}
+
+.logout-btn i {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* ============================================
+   MAIN CONTENT - PUSH LAYOUT (DESKTOP)
+   ============================================ */
+.main-content {
+    margin-left: 260px; /* ✅ PUSH CONTENT BY SIDEBAR WIDTH */
+    min-height: 100vh;
+    background: #f4f6f9;
+    transition: margin-left 0.3s ease;
+}
+
+/* Topbar */
+.topbar {
+    background: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-toggle {
+    display: none; /* Hidden on desktop */
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #0056b3;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.greeting {
+    margin: 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+.greeting strong {
+    color: #0056b3;
+}
+
+.role-badge {
+    color: #6c757d;
+    font-weight: normal;
+    font-size: 0.85rem;
+    margin-left: 5px;
+}
+
+/* ============================================
+   SIDEBAR COLLAPSED STATE (DESKTOP)
+   ============================================ */
+.sidebar.collapsed {
+    margin-left: -260px; /* Hide sidebar */
+}
+
+.main-content.expanded {
+    margin-left: 0; /* Content takes full width */
+}
+
+/* ============================================
+   OVERLAY (MOBILE ONLY)
+   ============================================ */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE (MAX 768PX)
+   ============================================ */
+@media screen and (max-width: 768px) {
+    /* Sidebar tertutup default di mobile */
+    .sidebar {
+        margin-left: -260px;
+    }
+    
+    /* Sidebar muncul sebagai overlay saat active */
+    .sidebar.active {
+        margin-left: 0;
+    }
+    
+    /* Content selalu full width di mobile */
+    .main-content {
+        margin-left: 0 !important;
+    }
+    
+    .main-content.expanded {
+        margin-left: 0 !important;
+    }
+    
+    /* Show overlay when sidebar active */
+    .sidebar-overlay.show {
+        display: block;
+    }
+    
+    /* Show toggle button in topbar */
+    .menu-toggle {
+        display: block;
+    }
+    
+    .topbar {
+        padding: 12px 15px;
+    }
+}
+
+/* ============================================
+   SITE FOOTER
+   ============================================ */
+.site-footer {
+    background: #ffffff;
+    border-top: 1px solid #e9ecef;
+    padding: 15px 30px;
+    margin-left: 260px; /* Same as sidebar width */
+    transition: margin-left 0.3s ease;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6c757d;
+    position: sticky;
+    bottom: 0;
+    z-index: 90;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.footer-content .version {
+    background: #e9ecef;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #495057;
+}
+
+/* Footer when sidebar collapsed */
+.sidebar.collapsed ~ .main-content .site-footer {
+    margin-left: 0;
+}
+
+/* Footer mobile */
+@media (max-width: 768px) {
+    .site-footer {
+        margin-left: 0;
+        padding: 12px 15px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+/* ============================================
+   CONTAINER & PAGE ELEMENTS
+   ============================================ */
+.container {
+    padding: 30px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-header h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #333;
+}
+
+/* Table Styles */
+.table-responsive {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+}
+
+th {
+    background: #0056b3;
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tr:hover {
+    background: #f8f9fa;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: #212529;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-sm {
+    padding: 5px 8px;
+    font-size: 0.85em;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+/* Alerts */
+.alert {
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Text utilities */
+.text-center {
+    text-align: center;
+}
+
+/* ============================================
+   FIX: SIDEBAR PUSH LAYOUT - PROFESSIONAL
+   ============================================ */
+
+/* Desktop: Sidebar selalu terlihat, content didorong */
+@media (min-width: 769px) {
+    .main-content {
+        margin-left: 260px !important;
+        transition: margin-left 0.3s ease;
+    }
+    
+    /* Saat sidebar ditutup */
+    .sidebar.collapsed ~ .main-content,
+    .main-content.expanded {
+        margin-left: 0 !important;
+    }
+}
+
+/* Mobile: Sidebar overlay (tidak push) */
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0 !important;
+    }
+    
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   LAYOUT UTAMA (SIDEBAR & CONTENT)
+   ============================================ */
+
+/* 1. Sidebar Default (Terbuka) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;       /* LEBAR KONSISTEN */
+    height: 100vh;
+    background: #0056b3;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    overflow-y: auto;
+}
+
+/* 2. Main Content Default (Didorong ke kanan) */
+.main-content {
+    margin-left: 260px; /* MARGIN SAMA DENGAN LEBAR SIDEBAR */
+    min-height: 100vh;
+    background: #f4f6f9;
+    transition: margin-left 0.3s ease;
+}
+
+/* 3. Kondisi Sidebar DITUTUP (Collapsed) */
+.sidebar.collapsed {
+    margin-left: -260px; /* Sidebar masuk ke kiri layar */
+}
+
+/* 4. Kondisi Konten MELEBAR (Expanded) */
+/* Class ini akan ditambahkan oleh JavaScript saat sidebar ditutup */
+.main-content.expanded {
+    margin-left: 0; /* Konten memenuhi layar penuh */
+}
+
+/* 5. Mobile Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        margin-left: -260px; /* Default tertutup di HP */
+    }
+    .sidebar.active {
+        margin-left: 0; /* Muncul saat diklik */
+    }
+    .main-content {
+        margin-left: 0 !important; /* Konten selalu penuh di HP */
+    }
+    .main-content.expanded {
+        margin-left: 0 !important;
+    }
+}
